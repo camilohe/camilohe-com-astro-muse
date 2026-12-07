@@ -1,4 +1,4 @@
-# camilohe.com
+# Camilo Estevez · personal site (Astro prototype)
 
 Personal website and blog for Camilo Estevez, built with [Astro](https://astro.build/).
 Static output — deploys as static assets on a Cloudflare Worker.

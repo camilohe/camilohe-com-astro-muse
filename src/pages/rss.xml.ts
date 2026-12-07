@@ -6,7 +6,7 @@ export async function GET(context: { site?: URL }) {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   return rss({
-    title: 'Camilo Estevez — Blog',
+    title: 'Camilo Estevez',
     description: 'Notes, TILs and longer write-ups by Camilo Estevez.',
     site: context.site ?? 'https://www.camilohe.com',
     items: posts.map((post) => ({
