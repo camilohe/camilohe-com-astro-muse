@@ -6,12 +6,70 @@ interface Props {
 
 const { title, description = 'Camilo Estevez — Software Engineer in Ottawa, ON, Canada.' } = Astro.props;
 const pageTitle = title === 'Home' ? 'Camilo Estevez — Software Engineer' : `${title} · Camilo Estevez`;
+
+// Classic blocking scripts (not modules) so the theme is set before first paint.
+const themeBootScript = `(function () {
+  var theme = 'light';
+  try {
+    var stored = localStorage.getItem('theme');
+    if (stored === 'light' || stored === 'dark') theme = stored;
+    else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+  } catch (err) {}
+  document.documentElement.setAttribute('data-theme', theme);
+})();`;
+
+const themeToggleScript = `(function () {
+  var key = 'theme';
+  var root = document.documentElement;
+  var button = document.getElementById('theme-toggle');
+  if (!button) return;
+
+  function stored() {
+    try {
+      var value = localStorage.getItem(key);
+      return value === 'light' || value === 'dark' ? value : null;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function current() {
+    return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function sync() {
+    var theme = current();
+    var toDark = theme !== 'dark';
+    button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    button.setAttribute('aria-label', toDark ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+
+  sync();
+
+  button.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(key, next); } catch (err) {}
+    root.setAttribute('data-theme', next);
+    sync();
+  });
+
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  if (media.addEventListener) {
+    media.addEventListener('change', function () {
+      if (stored()) return;
+      root.setAttribute('data-theme', media.matches ? 'dark' : 'light');
+      sync();
+    });
+  }
+})();`;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!-- Sets data-theme before the stylesheet so the first paint matches the saved or system theme. -->
+    <script is:inline set:html={themeBootScript}></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
@@ -19,6 +77,8 @@ const pageTitle = title === 'Home' ? 'Camilo Estevez — Software Engineer' : `$
     <link rel="alternate" type="application/rss+xml" title="Camilo Estevez — Blog" href="/rss.xml" />
     <style>
       :root {
+        color-scheme: light;
+        background: var(--bg);
         --bg: #ffffff;
         --bg-soft: #f6f8fa;
         --fg: #1c1e21;
@@ -30,8 +90,21 @@ const pageTitle = title === 'Home' ? 'Camilo Estevez — Software Engineer' : `$
         --radius: 8px;
         --maxw: 720px;
       }
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0d1117;
+        --bg-soft: #161b22;
+        --fg: #e6edf3;
+        --fg-muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+        --accent-hover: #79c0ff;
+        --code-bg: #161b22;
+      }
+      /* No-JS fallback: follow the system theme until an explicit choice sets data-theme. */
       @media (prefers-color-scheme: dark) {
-        :root {
+        :root:not([data-theme="light"]) {
+          color-scheme: dark;
           --bg: #0d1117;
           --bg-soft: #161b22;
           --fg: #e6edf3;
@@ -60,6 +133,32 @@ const pageTitle = title === 'Home' ? 'Camilo Estevez — Software Engineer' : `$
       .brand:hover { text-decoration: none; color: var(--fg); }
       nav.site a { margin-left: 1.25rem; color: var(--fg-muted); font-size: 0.95rem; }
       nav.site a:hover { color: var(--accent); }
+      @media (max-width: 440px) {
+        header.site .wrap { flex-wrap: wrap; row-gap: 0.35rem; }
+        nav.site { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+      }
+      .theme-toggle {
+        margin-left: 1.25rem;
+        padding: 0.1rem 0.55rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--bg-soft);
+        color: var(--fg-muted);
+        font: inherit;
+        font-size: 0.95rem;
+        line-height: 1.4;
+        cursor: pointer;
+        vertical-align: baseline;
+      }
+      .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+      .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .theme-toggle-to-light { display: none; }
+      [data-theme="dark"] .theme-toggle-to-dark { display: none; }
+      [data-theme="dark"] .theme-toggle-to-light { display: inline; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .theme-toggle-to-dark { display: none; }
+        :root:not([data-theme="light"]) .theme-toggle-to-light { display: inline; }
+      }
       main { padding: 2.5rem 0 4rem; }
       footer.site { border-top: 1px solid var(--border); color: var(--fg-muted); font-size: 0.85rem; }
       footer.site .wrap { padding-top: 1.5rem; padding-bottom: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
@@ -104,7 +203,12 @@ const pageTitle = title === 'Home' ? 'Camilo Estevez — Software Engineer' : `$
           <a href="/about">About</a>
           <a href="/projects">Projects</a>
           <a href="/blog">Blog</a>
+          <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false" aria-label="Switch to dark theme">
+            <span class="theme-toggle-to-dark">Dark</span>
+            <span class="theme-toggle-to-light">Light</span>
+          </button>
         </nav>
+        <script is:inline set:html={themeToggleScript}></script>
       </div>
     </header>
     <main>
