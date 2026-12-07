@@ -3,6 +3,8 @@
 Personal website and blog for Camilo Estevez, built with [Astro](https://astro.build/).
 Static output — deploys as static assets on a Cloudflare Worker.
 
+**Preview:** [https://camilohe-com-astro-muse.camilohe.workers.dev/](https://camilohe-com-astro-muse.camilohe.workers.dev/) — a prototype for camilohe.com (secondary camiloestevez.com) until one of three prototype sites is promoted.
+
 ## Local development
 
 Requires Node 22 (see `.nvmrc`).
