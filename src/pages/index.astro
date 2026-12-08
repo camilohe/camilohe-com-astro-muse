@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -16,11 +17,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
       how to do the same. These days I work mostly in C#, Rust, PowerShell and Go.
       Former network/systems administrator, former math and computer-science teacher.
     </p>
-    <div class="btn-row">
-      <a class="btn" href="https://github.com/camilohe">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/camilohe">LinkedIn</a>
-      <a class="btn" href="https://stackoverflow.com/users/380233/camilo-estevez">Stack Overflow</a>
-    </div>
+    <SocialLinks />
   </section>
 
   <section>
