@@ -1,4 +1,6 @@
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
+import { remarkReadingTime } from './src/lib/remark-reading-time.mjs';
 
 export default defineConfig({
   site: 'https://www.camilohe.com',
@@ -8,6 +10,9 @@ export default defineConfig({
     format: 'directory',
   },
   markdown: {
+    processor: satteri({
+      mdastPlugins: [remarkReadingTime()],
+    }),
     shikiConfig: {
       theme: 'github-dark',
       wrap: true,
