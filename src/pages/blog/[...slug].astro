@@ -11,7 +11,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, remarkPluginFrontmatter } = await render(post);
+const { wordCount, readingTime } = remarkPluginFrontmatter;
 const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
@@ -19,7 +20,7 @@ const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month:
   <article class="post-body">
     <h1>{post.data.title}</h1>
     <p class="meta">
-      {fmt(post.data.date)}
+      {fmt(post.data.date)} · {readingTime} min · {wordCount} words
       {post.data.tags.map((tag) => (
         <> · <a href={`/tags/${tag}/`}>#{tag}</a></>
       ))}
