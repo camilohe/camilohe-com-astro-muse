@@ -9,46 +9,48 @@ const projects = [
     blurb: 'Chocolatey package to install rustup, the Rust toolchain installer, on Windows.',
   },
   {
-    name: 'berrybrew.install',
-    url: 'https://github.com/camilohe/berrybrew.install',
-    lang: 'PowerShell',
-    blurb: 'Chocolatey package for berrybrew, the "perlbrew for Windows" that manages multiple Perl installs.',
-  },
-  {
     name: 'cursor.install',
     url: 'https://github.com/camilohe/cursor.install',
     lang: 'PowerShell',
-    blurb: 'Chocolatey package to install Cursor, the AI-first code editor.',
+    blurb: 'Chocolatey package to install Cursor on Windows.',
   },
   {
-    name: 'fixproj',
-    url: 'https://github.com/camilohe/fixproj',
-    lang: 'C#',
-    blurb: 'Tool that performs cleanups and normalizations on Visual Studio .csproj files to reduce spurious merge conflicts.',
-  },
-  {
-    name: 'PowerShellScripts',
-    url: 'https://github.com/camilohe/PowerShellScripts',
+    name: 'berrybrew.install',
+    url: 'https://github.com/camilohe/berrybrew.install',
     lang: 'PowerShell',
-    blurb: 'A collection of useful cross-platform PowerShell scripts, mostly for .NET developers.',
+    blurb: 'Chocolatey package to install berrybrew, the perlbrew for Windows.',
   },
   {
-    name: 'speedtest-rs',
-    url: 'https://github.com/camilohe/speedtest-rs',
-    lang: 'Rust',
-    blurb: 'Rust backend for LibreSpeed, the self-hosted HTML5 speed test.',
+    name: 'visited',
+    url: 'https://github.com/camilohe/visited',
+    lang: 'C',
+    blurb: 'A fast analyzer for WinRoute proxy logs.',
+  },
+  {
+    name: 'winroute-report',
+    url: 'https://github.com/camilohe/winroute-report',
+    lang: 'Perl',
+    blurb: 'Reads WinRoute proxy logs and writes an HTML report of top sites, users, hosts and codes.',
+  },
+];
+
+const contributions = [
+  {
+    name: 'darkoperator/Posh-SSH #10',
+    url: 'https://github.com/darkoperator/Posh-SSH/pull/10',
+    blurb: 'Added Test-SFTPPath, which checks whether a file or directory exists on the SFTP server.',
+  },
+  {
+    name: 'darkoperator/Posh-SSH #38',
+    url: 'https://github.com/darkoperator/Posh-SSH/pull/38',
+    blurb: 'Fixed Get-SFTPFile and Set-SFTPFile failing with a null reference error when called with an SFTP session.',
   },
 ];
 ---
 
-<BaseLayout title="Projects" description="Open-source projects by Camilo Estevez — Chocolatey packages, C#, Rust, PowerShell.">
+<BaseLayout title="Projects" description="Open-source projects by Camilo Estevez — Chocolatey packages, C, Perl, and PowerShell.">
   <h1>Projects</h1>
-  <p>
-    A selection of my open-source work. I maintain several
-    <a href="https://community.chocolatey.org/">Chocolatey</a> packages for the Windows
-    ecosystem, plus tools in C#, Rust and PowerShell. Find everything on
-    <a href="https://github.com/camilohe">GitHub</a>.
-  </p>
+  <h2>My repos</h2>
   {projects.map((p) => (
     <div class="card">
       <h3><a href={p.url}>{p.name}</a></h3>
@@ -57,10 +59,15 @@ const projects = [
     </div>
   ))}
 
-  <h2>Stack Overflow</h2>
+  <h2>Contributions</h2>
+  {contributions.map((c) => (
+    <div class="card">
+      <h3><a href={c.url}>{c.name}</a></h3>
+      <p>{c.blurb}</p>
+    </div>
+  ))}
+
   <p>
-    I answer questions on <a href="https://stackoverflow.com/users/380233/camilo-estevez">Stack Overflow</a>
-    (user 380233) — 20 answers so far, reaching roughly 475k readers. Top tags:
-    git, windows, ssh, vagrant, virtualbox, usb-drive, c#.
+    I also answer questions on <a href="https://stackoverflow.com/users/380233">Stack Overflow</a>.
   </p>
 </BaseLayout>
