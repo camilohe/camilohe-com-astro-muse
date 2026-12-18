@@ -8,7 +8,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
 const fmt = (d: Date) => d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<BaseLayout title="Blog" description="Blog posts by Camilo Estevez — notes, TILs and longer write-ups.">
+<BaseLayout title="Blog" description="Blog posts by Camilo Estevez: notes, TILs and longer write-ups.">
   <h1>Blog</h1>
   <p>Notes, TILs and longer write-ups. Short for <a href="/tags/til/">#til</a>? Start there.</p>
   <ul class="post-list">
